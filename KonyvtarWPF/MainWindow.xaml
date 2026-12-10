@@ -21,7 +21,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
             <TextBlock Text="Keresés cím alapján:" Margin="5"/>
@@ -29,9 +29,8 @@
             <TextBlock Text="Műfaj:" Margin="5"/>
             <ComboBox x:Name="CB_mufajszur" Width="100" Margin="5"/>
         </StackPanel>
-        
         <Label Content="Köny kezelése" Grid.Row="1" Grid.Column="0"/>
-        
+
         <TextBlock Text="Cím:" Margin="5" Grid.Row="2" Grid.Column="0"/>
         <TextBox x:Name="TB_cim" Width="150" Margin="5" Grid.Row="2" Grid.Column="1"/>
 
@@ -47,11 +46,12 @@
         <TextBlock Text="Kölcsönözhető:" Margin="5" Grid.Row="6" Grid.Column="0"/>
         <CheckBox x:Name="ChB_kolcson" Width="150" Margin="5" Grid.Row="6" Grid.Column="1"/>
         <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="0" Margin="5">
-            <Button Content="Hozzáadás" x:Name="BT_hozzaad" Margin="5"/>
+            <Button Content="Hozzáadás" x:Name="BT_hozzaad" Margin="5" Click="BT_hozzaad_Click"/>
             <Button Content="Módosítás" x:Name="BT_modosit" Margin="5"/>
             <Button Content="Törlés" x:Name="BT_torol" Margin="5"/>
+            <Button Content="ALAP" x:Name="BT_alaphelyzet" Margin="5" Grid.Row="8" Grid.Column="0" Click="BT_alaphelyzet_Click"/>
         </StackPanel>
-            <Button Content="Törlés" x:Name="BT_alaphelyzet" Margin="5" Grid.Row="8" Grid.Column="0"/>
-        <DataGrid x:Name="DG_tablazat" Grid.Row="1" Grid.RowSpan="7" Grid.Column="3" Grid.ColumnSpan="2" Margin="5" />
+        <StackPanel  Grid.Column="3" />
+        <DataGrid x:Name="DG_tablazat" VerticalScrollBarVisibility="Visible" SelectionChanged="DG_tablazat_SelectionChanged" Grid.Column="2" Grid.Row="1" Grid.RowSpan="8"/>
     </Grid>
 </Window>

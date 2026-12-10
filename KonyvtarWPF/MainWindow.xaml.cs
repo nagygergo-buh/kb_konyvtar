@@ -28,10 +28,10 @@ namespace KonyvtarWPF
         public MainWindow()
         {
             InitializeComponent();
-            //Betoltes();
+            Betoltes();
             mufajbetolt();
             mezokalap();
-            //komment2
+
         }
 
         private void mezokalap()
@@ -41,6 +41,7 @@ namespace KonyvtarWPF
             TB_szerzo.Text = "";
             TB_keresescim.Text = "";
             CB_mufaj.ItemsSource=mufajlist;
+            CB_mufaj.SelectedIndex = 0;
             CB_mufajszur.ItemsSource=mufajlist;
             CB_mufajszur.SelectedIndex=0;
             
@@ -57,7 +58,7 @@ namespace KonyvtarWPF
                     MySqlDataAdapter adapter = new MySqlDataAdapter(sqlMufaj, conn);
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
-                    mufajlist.Add("mind...");
+                    mufajlist.Add("minden mufaj");
                     foreach (DataRow sor in dt.Rows)
                     {
                         mufajlist.Add(sor["mufaj"].ToString());
@@ -91,9 +92,57 @@ namespace KonyvtarWPF
                         MessageBox.Show("problem " + ex.Message);
                     }
             }
-        private bool Szame()
+        private bool Szame(string szoveg)
         {
-            return true;
+            return int.TryParse(szoveg, out int szam);
+        }
+
+        private void DG_tablazat_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DG_tablazat.SelectedItem == null)
+            {
+                return;
+            }
+            DataRowView drv = DG_tablazat.SelectedItem as DataRowView;
+            TB_cim.Text = drv["cim"].ToString();
+            TB_kiadaseve.Text = drv["ev"].ToString();
+            TB_szerzo.Text = drv["szerzo"].ToString();
+            CB_mufaj.SelectedItem = drv["mufaj"].ToString();
+        }
+
+        private void BT_alaphelyzet_Click(object sender, RoutedEventArgs e)
+        {
+            mezokalap();
+        }
+
+        private void BT_hozzaad_Click(object sender, RoutedEventArgs e)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connString)) {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(TB_cim.Text) || string.IsNullOrWhiteSpace(TB_szerzo.Text))
+                    {
+                        MessageBox.Show("toltsd ki minden mezőt");
+                        return;
+                    }
+                    else if (!Szame(TB_kiadaseve.Text))
+                    {
+                        MessageBox.Show("az ev szam legyen");
+                        return;
+                    }
+                    if (CB_mufaj.SelectedIndex == 0)
+                    {
+                        MessageBox.Show("valasz mufajt");
+                        return;
+                    }
+                    conn.Open();
+                    string sqlHozzaad = "insert into konyvek(cim,szerzo,ev,mufaj) Values (@c,@sz,@e,@m);";
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("problem " + ex.Message);
+                }
+            }
         }
     }
 }
