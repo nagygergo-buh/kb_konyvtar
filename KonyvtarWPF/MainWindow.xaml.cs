@@ -31,7 +31,7 @@ namespace KonyvtarWPF
             //Betoltes();
             mufajbetolt();
             mezokalap();
-
+            //komment2
         }
 
         private void mezokalap()
