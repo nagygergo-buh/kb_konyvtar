@@ -49,7 +49,7 @@
             <Button Content="Hozzáadás" x:Name="BT_hozzaad" Margin="5" Click="BT_hozzaad_Click"/>
             <Button Content="Módosítás" x:Name="BT_modosit" Margin="5" Click="BT_modosit_Click"/>
             <Button Content="Törlés" x:Name="BT_torol" Margin="5" Click="BT_torol_Click"/>
-            <Button Content="ALAP" x:Name="BT_alaphelyzet" Margin="5" Grid.Row="8" Grid.Column="0" Click="BT_alaphelyzet_Click"/>
+            <Button Content="Alaphelyzet" x:Name="BT_alaphelyzet" Margin="5" Grid.Row="8" Grid.Column="0" Click="BT_alaphelyzet_Click"/>
         </StackPanel>
         <StackPanel  Grid.Column="3" />
         <DataGrid x:Name="DG_tablazat" VerticalScrollBarVisibility="Visible" SelectionChanged="DG_tablazat_SelectionChanged" Grid.Column="2" Grid.Row="1" Grid.RowSpan="8"

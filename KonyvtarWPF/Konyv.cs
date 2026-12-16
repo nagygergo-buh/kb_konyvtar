@@ -13,6 +13,6 @@ namespace KonyvtarWPF
         string szerzo { get; set; }
         int ev { get; set; }
         string mufaj { get; set; }
-        int elerheto { get; set; }
+        string elerheto { get; set; }
     }
 }

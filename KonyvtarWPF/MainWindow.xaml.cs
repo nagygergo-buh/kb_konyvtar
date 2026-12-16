@@ -31,8 +31,6 @@ namespace KonyvtarWPF
             Betoltes();
             mufajbetolt();
             mezokalap();
-            
-
         }
 
         private void mezokalap()
@@ -110,7 +108,6 @@ namespace KonyvtarWPF
             TB_kiadaseve.Text = drv["ev"].ToString();
             TB_szerzo.Text = drv["szerzo"].ToString();
             CB_mufaj.SelectedItem = drv["mufaj"].ToString();
-            
         }
 
         private void BT_alaphelyzet_Click(object sender, RoutedEventArgs e)
@@ -139,12 +136,20 @@ namespace KonyvtarWPF
                         return;
                     }
                     conn.Open();
-                    string sqlHozzaad = "insert into konyvek(cim,szerzo,ev,mufaj) Values (@c,@sz,@e,@m);";
+                    string sqlHozzaad = "insert into konyvek(cim,szerzo,ev,mufaj,elerheto) Values (@c,@sz,@e,@m,@eler);";
                     MySqlCommand cmdHozzaad= new MySqlCommand(sqlHozzaad,conn);
                     cmdHozzaad.Parameters.AddWithValue("@c",TB_cim.Text);
                     cmdHozzaad.Parameters.AddWithValue("@sz",TB_szerzo.Text);
                     cmdHozzaad.Parameters.AddWithValue("@e",TB_kiadaseve.Text);
                     cmdHozzaad.Parameters.AddWithValue("@m",CB_mufaj.SelectedItem.ToString());
+                    if (ChB_kolcson.IsChecked==true)
+                    {
+                    cmdHozzaad.Parameters.AddWithValue("@eler",1);
+                    }
+                    else
+                    {
+                    cmdHozzaad.Parameters.AddWithValue("@eler",0);
+                    }
                     int result=cmdHozzaad.ExecuteNonQuery();
                     if (result == 0)
                     {
@@ -200,13 +205,21 @@ namespace KonyvtarWPF
                         return;
                     }
                     conn.Open();
-                    string sqlModosit = "update konyvek set cim=@c,szerzo=@sz,ev=@e,mufaj=@m where id=@id";
+                    string sqlModosit = "update konyvek set cim=@c,szerzo=@sz,ev=@e,mufaj=@m,elerheto=@eler where id=@id";
                     MySqlCommand cmdModosit = new MySqlCommand(sqlModosit, conn);
                     cmdModosit.Parameters.AddWithValue("@c", TB_cim.Text);
                     cmdModosit.Parameters.AddWithValue("@sz", TB_szerzo.Text);
                     cmdModosit.Parameters.AddWithValue("@e", TB_kiadaseve.Text);
                     cmdModosit.Parameters.AddWithValue("@m", CB_mufaj.SelectedItem.ToString());
                     cmdModosit.Parameters.AddWithValue("@id", dtr["id"]);
+                    if (ChB_kolcson.IsChecked == true)
+                    {
+                        cmdModosit.Parameters.AddWithValue("@eler", 1);
+                    }
+                    else
+                    {
+                        cmdModosit.Parameters.AddWithValue("@eler", 0);
+                    }
 
                     int result = cmdModosit.ExecuteNonQuery();
                     if (result == 0)
