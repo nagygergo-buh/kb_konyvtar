@@ -31,7 +31,7 @@ namespace KonyvtarWPF
             Betoltes();
             mufajbetolt();
             mezokalap();
-            //teszt3
+            
 
         }
 
@@ -45,6 +45,7 @@ namespace KonyvtarWPF
             CB_mufaj.SelectedIndex = 0;
             CB_mufajszur.ItemsSource=mufajlist;
             CB_mufajszur.SelectedIndex=0;
+            DG_tablazat.SelectedItem = null;
             
         }
 
@@ -109,6 +110,7 @@ namespace KonyvtarWPF
             TB_kiadaseve.Text = drv["ev"].ToString();
             TB_szerzo.Text = drv["szerzo"].ToString();
             CB_mufaj.SelectedItem = drv["mufaj"].ToString();
+            
         }
 
         private void BT_alaphelyzet_Click(object sender, RoutedEventArgs e)
@@ -138,6 +140,176 @@ namespace KonyvtarWPF
                     }
                     conn.Open();
                     string sqlHozzaad = "insert into konyvek(cim,szerzo,ev,mufaj) Values (@c,@sz,@e,@m);";
+                    MySqlCommand cmdHozzaad= new MySqlCommand(sqlHozzaad,conn);
+                    cmdHozzaad.Parameters.AddWithValue("@c",TB_cim.Text);
+                    cmdHozzaad.Parameters.AddWithValue("@sz",TB_szerzo.Text);
+                    cmdHozzaad.Parameters.AddWithValue("@e",TB_kiadaseve.Text);
+                    cmdHozzaad.Parameters.AddWithValue("@m",CB_mufaj.SelectedItem.ToString());
+                    int result=cmdHozzaad.ExecuteNonQuery();
+                    if (result == 0)
+                    {
+                        MessageBox.Show("nem lett hozzáadva", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    else
+                    {
+                        MessageBox.Show("A könyv hozzá let adva", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Information);
+                        mezokalap();
+                        Betoltes();
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("problem " + ex.Message);
+                }
+            }
+        }
+
+        private void BT_modosit_Click(object sender, RoutedEventArgs e)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                try
+                {
+                    if (DG_tablazat.SelectedItem==null)
+                    {
+                        MessageBox.Show("Nincs kiválasztott elem", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    if (string.IsNullOrWhiteSpace(TB_cim.Text) || string.IsNullOrWhiteSpace(TB_szerzo.Text))
+                    {
+                        MessageBox.Show("toltsd ki minden mezőt");
+                        return;
+                    }
+                    else if (!Szame(TB_kiadaseve.Text))
+                    {
+                        MessageBox.Show("az ev szam legyen");
+                        return;
+                    }
+                    if (CB_mufaj.SelectedIndex == 0)
+                    {
+                        MessageBox.Show("valasz mufajt");
+                        return;
+                    }
+                    DataRowView dtr = (DataRowView)DG_tablazat.SelectedItem;
+                    MessageBoxResult valasz = MessageBox.Show($"Biztosan mododsitot a(z) {dtr["cim"]} című könyvet?", "Módosítás megerősítése!", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.No);
+                    if (valasz != MessageBoxResult.Yes)
+                    {
+                        mezokalap();
+                        return;
+                    }
+                    conn.Open();
+                    string sqlModosit = "update konyvek set cim=@c,szerzo=@sz,ev=@e,mufaj=@m where id=@id";
+                    MySqlCommand cmdModosit = new MySqlCommand(sqlModosit, conn);
+                    cmdModosit.Parameters.AddWithValue("@c", TB_cim.Text);
+                    cmdModosit.Parameters.AddWithValue("@sz", TB_szerzo.Text);
+                    cmdModosit.Parameters.AddWithValue("@e", TB_kiadaseve.Text);
+                    cmdModosit.Parameters.AddWithValue("@m", CB_mufaj.SelectedItem.ToString());
+                    cmdModosit.Parameters.AddWithValue("@id", dtr["id"]);
+
+                    int result = cmdModosit.ExecuteNonQuery();
+                    if (result == 0)
+                    {
+                        MessageBox.Show("nem lett módosítva", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    else
+                    {
+                        MessageBox.Show("A könyv módosítva lett", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Information);
+                        mezokalap();
+                        Betoltes();
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("problem " + ex.Message);
+                }    
+            }
+        }
+
+        private void BT_torol_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (DG_tablazat.SelectedItem == null)
+                {
+                    MessageBox.Show("Nincs kiválasztott elem", "Hiba!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                DataRowView drv = (DataRowView)DG_tablazat.SelectedItem;
+                MessageBoxResult valasz = MessageBox.Show($"Biztosan törlöd a(z) {drv["cim"]} című könyvet?", "Törlés megerősítése!", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.No);
+                if (valasz != MessageBoxResult.Yes) {mezokalap(); return; }
+                using (MySqlConnection conn = new MySqlConnection(connString))
+                {
+                    conn.Open();
+                    string sqlTorol = "Delete from konyvek where id=@id;";
+                    MySqlCommand cmdTorol = new MySqlCommand(sqlTorol, conn);
+                    cmdTorol.Parameters.AddWithValue("@id", drv["id"]);
+                    int result = cmdTorol.ExecuteNonQuery();
+                    if (result == 1)
+                    {
+                        MessageBox.Show($"Sikeresen törölve a(z) {drv["cim"]} című könyv.", "Törlés állapota!", MessageBoxButton.OK, MessageBoxImage.Information);
+                        mezokalap();
+                        Betoltes();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("problem " + ex.Message);
+            }
+        }
+
+        private void TB_keresescim_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                try
+                {
+                    if (string.IsNullOrWhiteSpace(TB_keresescim.Text))
+                    {
+                        mezokalap();
+                        Betoltes();
+                    }
+                    else
+                    {
+                        conn.Open();
+                        string sqlBetolt = $"Select * from konyvek where cim like '%{TB_keresescim.Text}%';";
+                        MySqlDataAdapter adapter = new MySqlDataAdapter(sqlBetolt, conn);
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        DG_tablazat.ItemsSource = dt.DefaultView;
+                    }
+                }
+                catch ( Exception ex)
+                {
+                    MessageBox.Show("problem " + ex.Message);
+                }
+            }
+            }
+
+        private void CB_mufajszur_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connString))
+            {
+                try
+                {
+                    if (CB_mufajszur.SelectedIndex==0)
+                    {
+                        mezokalap();
+                        Betoltes();
+                    }
+                    else
+                    {
+                        conn.Open();
+                        string sqlBetolt = $"Select * from konyvek where mufaj ='{CB_mufajszur.SelectedItem}';";
+                        MySqlDataAdapter adapter = new MySqlDataAdapter(sqlBetolt, conn);
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        DG_tablazat.ItemsSource = dt.DefaultView;
+                    }
                 }
                 catch (Exception ex)
                 {

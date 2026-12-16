@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvtarWPF"
         mc:Ignorable="d"
-        Title="Könyvtár App" MinHeight="600" MinWidth="900" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+        Title="Könyvtár App" MinHeight="600" MinWidth="1000" Height="450" Width="800" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
@@ -25,9 +25,9 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
             <TextBlock Text="Keresés cím alapján:" Margin="5"/>
-            <TextBox x:Name="TB_keresescim" Width="150" Margin="5"/>
+            <TextBox x:Name="TB_keresescim" Width="150" Margin="5" TextChanged="TB_keresescim_TextChanged"/>
             <TextBlock Text="Műfaj:" Margin="5"/>
-            <ComboBox x:Name="CB_mufajszur" Width="100" Margin="5"/>
+            <ComboBox x:Name="CB_mufajszur" Width="100" Margin="5" SelectionChanged="CB_mufajszur_SelectionChanged"/>
         </StackPanel>
         <Label Content="Köny kezelése" Grid.Row="1" Grid.Column="0"/>
 
@@ -47,11 +47,12 @@
         <CheckBox x:Name="ChB_kolcson" Width="150" Margin="5" Grid.Row="6" Grid.Column="1"/>
         <StackPanel Orientation="Horizontal" Grid.Row="7" Grid.Column="0" Margin="5">
             <Button Content="Hozzáadás" x:Name="BT_hozzaad" Margin="5" Click="BT_hozzaad_Click"/>
-            <Button Content="Módosítás" x:Name="BT_modosit" Margin="5"/>
-            <Button Content="Törlés" x:Name="BT_torol" Margin="5"/>
+            <Button Content="Módosítás" x:Name="BT_modosit" Margin="5" Click="BT_modosit_Click"/>
+            <Button Content="Törlés" x:Name="BT_torol" Margin="5" Click="BT_torol_Click"/>
             <Button Content="ALAP" x:Name="BT_alaphelyzet" Margin="5" Grid.Row="8" Grid.Column="0" Click="BT_alaphelyzet_Click"/>
         </StackPanel>
         <StackPanel  Grid.Column="3" />
-        <DataGrid x:Name="DG_tablazat" VerticalScrollBarVisibility="Visible" SelectionChanged="DG_tablazat_SelectionChanged" Grid.Column="2" Grid.Row="1" Grid.RowSpan="8"/>
+        <DataGrid x:Name="DG_tablazat" VerticalScrollBarVisibility="Visible" SelectionChanged="DG_tablazat_SelectionChanged" Grid.Column="2" Grid.Row="1" Grid.RowSpan="8"
+                   CanUserAddRows="False" CanUserDeleteRows="False"/>
     </Grid>
 </Window>
