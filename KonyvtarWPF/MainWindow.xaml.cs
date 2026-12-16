@@ -44,6 +44,7 @@ namespace KonyvtarWPF
             CB_mufajszur.ItemsSource=mufajlist;
             CB_mufajszur.SelectedIndex=0;
             DG_tablazat.SelectedItem = null;
+            ChB_kolcson.IsChecked = false;
             
         }
 
