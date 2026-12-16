@@ -31,6 +31,7 @@ namespace KonyvtarWPF
             Betoltes();
             mufajbetolt();
             mezokalap();
+            //teszt3
 
         }
 
